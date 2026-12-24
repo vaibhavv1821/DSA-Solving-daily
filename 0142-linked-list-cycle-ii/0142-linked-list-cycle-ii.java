@@ -1,24 +1,14 @@
 public class Solution {
     public ListNode detectCycle(ListNode head) {
-        ListNode slow = head;
-        ListNode fast = head;
+        Set<ListNode> set = new HashSet<>();
+        ListNode curr = head;
 
-        // Find meeting point
-        while (fast != null && fast.next != null) {
-            slow = slow.next;
-            fast = fast.next.next;
-
-            if (slow == fast) {
-                // Find starting point of cycle
-                slow = head;
-
-                while (slow != fast) {
-                    slow = slow.next;
-                    fast = fast.next;
-                }
-
-                return slow;
+        while(curr!=null){
+            if(set.contains(curr)){
+                return curr;
             }
+            set.add(curr);
+            curr = curr.next;
         }
 
         return null;
