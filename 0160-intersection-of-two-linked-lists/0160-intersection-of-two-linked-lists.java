@@ -1,24 +1,19 @@
+
 public class Solution {
     public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+        Set<ListNode> set = new HashSet<>();
 
-        ListNode first = headA;
-        ListNode sec = headB;
-
-        while (first != sec) {
-
-            if (first == null) {
-                first = headB;
-            } else {
-                first = first.next;
-            }
-
-            if (sec == null) {
-                sec = headA;
-            } else {
-                sec = sec.next;
-            }
+        while(headA!=null){
+            set.add(headA);
+            headA =headA.next;
         }
 
-        return first;
+        while(headB!=null){
+            if(set.contains(headB)){
+                return headB;
+            }
+            headB= headB.next;
+        }
+        return null;
     }
 }
